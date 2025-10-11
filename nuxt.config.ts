@@ -2,7 +2,8 @@
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    '@nuxt/ui'
+    '@nuxt/ui',
+    '@sidebase/nuxt-auth'
   ],
 
   devtools: {
@@ -23,6 +24,31 @@ export default defineNuxtConfig({
         commaDangle: 'never',
         braceStyle: '1tbs'
       }
+    }
+  },
+
+  auth: {
+    baseURL: process.env.API_BASE_URL,
+    globalAppMiddleware: {
+      isEnabled: true,
+      allow404WithoutAuth: true,
+      addDefaultCallbackUrl: true
+    },
+    provider: {
+      type: 'local',
+      endpoints: {
+        signIn: { path: '/auth/login', method: 'post' },
+        signOut: { path: '/auth/logout', method: 'post' },
+        signUp: { path: '/auth/register', method: 'post' },
+        getSession: { path: '/auth/user', method: 'get' },
+      },
+      token: {
+        sameSiteAttribute: 'lax',
+        signInResponseTokenPointer: '/token',
+      },
+      refresh: {
+        isEnabled: false,
+      },
     }
   }
 })
