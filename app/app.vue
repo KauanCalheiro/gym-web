@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import type { ToasterProps } from '@nuxt/ui';
+import * as locales from '@nuxt/ui/locale'
+
+const { locale } = useI18n()
 
 const toaster = ref<ToasterProps>({
     position: 'bottom-center',
@@ -8,11 +11,16 @@ const toaster = ref<ToasterProps>({
 </script>
 
 <template>
+  <ClientOnly>
     <UApp
-        :toaster="toaster"
+      :toaster="toaster"
+      :locale="locales[locale]"
     >
+      <div class="bg-default" data-vaul-drawer-wrapper>
         <NuxtLayout>
-            <NuxtPage />
+          <NuxtPage />
         </NuxtLayout>
+      </div>
     </UApp>
+  </ClientOnly>
 </template>

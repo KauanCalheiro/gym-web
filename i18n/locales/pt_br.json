@@ -1,0 +1,12 @@
+{
+  "auth": {
+    "logo": "Logo",
+    "login": "Login",
+    "password": "Senha",
+    "forgotPassword": "Esqueceu a senha?",
+    "signIn": "Entrar",
+    "signUp": "Criar conta",
+    "placeholderLogin": "Seu login",
+    "placeholderPassword": "Sua senha"
+  }
+}

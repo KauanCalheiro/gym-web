@@ -1,6 +1,7 @@
 <script setup lang="ts">
 definePageMeta({
     layout: 'login',
+    auth: false
 });
 
 const { status } = useAuth()
@@ -15,9 +16,5 @@ redirectAuthenticated();
 </script>
 
 <template>
-    <div class="w-full max-w-md">
-        <LoginHeader />
-        <LoginMain />
-        <LoginFooter />
-    </div>
+    <SignInForm />
 </template>

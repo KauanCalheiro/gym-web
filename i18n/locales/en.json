@@ -1,0 +1,51 @@
+{
+    "validation": {
+        "login": {
+            "required": "Login is required"
+        },
+        "email": {
+            "required": "Email is required",
+            "invalid": "Email is invalid"
+        },
+        "password": {
+            "required": "Password is required"
+        },
+        "confirm-password": {
+            "required": "Confirm Password is required",
+            "mismatch": "Passwords do not match"
+        }
+    },
+    "sign-in": {
+        "label": {
+            "login": "Login",
+            "password": "Password"
+        },
+        "placeholder": {
+            "login": "Your login",
+            "password": "Your password"
+        },
+        "forgot-password": "Forgot password?",
+        "button": {
+            "sign-up": "Sign Up",
+            "sign-in": "Sign In"
+        }
+    },
+    "sign-up": {
+        "title": "Create your account",
+        "label": {
+            "login": "Login",
+            "email": "Email",
+            "password": "Password",
+            "confirm-password": "Confirm Password"
+        },
+        "placeholder": {
+            "login": "Your login",
+            "email": "Your email",
+            "password": "Your password",
+            "confirm-password": "Confirm your password"
+        },
+        "button": {
+            "sign-up": "Sign Up"
+        }
+    }
+}

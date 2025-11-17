@@ -1,11 +1,4 @@
 <script setup lang="ts">
-interface InputPasswordProps {
-  placeholder?: string
-  size?: 'sm' | 'md' | 'lg' | 'xl'
-}
-
-const { placeholder, size = 'md' } = defineProps<InputPasswordProps>()
-
 const value = defineModel<string>()
 const show = ref(false)
 
@@ -17,17 +10,14 @@ const toggleShow = () => {
 <template>
     <UInput
         v-model="value"
-        :placeholder="placeholder"
         :type="show ? 'text' : 'password'"
-        :size="size"
         autocomplete="current-password"
     >
         <template #trailing>
             <UButton
                 color="neutral"
                 variant="ghost"
-                size="xs"
-                :icon="show ? 'i-lucide-eye-off' : 'i-lucide-eye'"
+                :icon="show ? 'solar:eye-closed-bold' : 'solar:eye-bold'"
                 :aria-label="show ? 'Hide password' : 'Show password'"
                 @click="toggleShow"
             />
