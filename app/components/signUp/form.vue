@@ -12,17 +12,19 @@ const state = reactive<SignUpDTO>(
 const loading = ref(false);
 
 const onSignIn = async (event: FormSubmitEvent<SignUpDTO>) => {
-    try {
-        loading.value = true;
-        await signUp(event.data, { redirectTo: '/' });
-    } catch (error: any) {
-        const errorMessage = error?.data?.error;
-        useToaster().error({
-            description: errorMessage,
-        });
-    } finally {
-        loading.value = false;
-    }
+    navigateTo('/');
+
+    // try {
+    //     loading.value = true;
+    //     await signUp(event.data, { redirectTo: '/' });
+    // } catch (error: any) {
+    //     const errorMessage = error?.data?.error;
+    //     useToaster().error({
+    //         description: errorMessage,
+    //     });
+    // } finally {
+    //     loading.value = false;
+    // }
 }
 </script>
 
@@ -36,10 +38,7 @@ const onSignIn = async (event: FormSubmitEvent<SignUpDTO>) => {
 
         <div class="flex gap-1 items-center">
             <ButtonReturn />
-            <Text
-                size="xl"
-                weight="bold"
-            >
+            <Text variant="title">
                 {{ $t('sign-up.title') }}
             </Text>
         </div>

@@ -1,13 +1,33 @@
 <script setup lang="ts">
 interface TextProps {
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
-  weight?: 'light' | 'normal' | 'medium' | 'bold';
+    variant?: 'title' | 'subtitle' | 'body' | 'caption';
 }
 
 const {
-    size = 'md',
-    weight = 'normal',
+    variant = 'body',
 } = defineProps<TextProps>();
+
+const size = computed(() => {
+    const map = {
+        title: '2xl',
+        subtitle: 'lg',
+        body: 'md',
+        caption: 'sm',
+    };
+
+    return map[variant];
+});
+
+const weight = computed(() => {
+    const map = {
+        title: 'bold',
+        subtitle: 'normal',
+        body: 'normal',
+        caption: 'light',
+    };
+
+    return map[variant];
+});
 </script>
 
 <template>

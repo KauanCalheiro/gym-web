@@ -17,11 +17,11 @@
     },
     "sign-in": {
         "label": {
-            "login": "Login",
+            "email": "Email",
             "password": "Password"
         },
         "placeholder": {
-            "login": "Your login",
+            "email": "Your email",
             "password": "Your password"
         },
         "forgot-password": "Forgot password?",
@@ -47,5 +47,8 @@
         "button": {
             "sign-up": "Sign Up"
         }
+    },
+    "workout": {
+        "title": "Workout Plans"
     }
 }

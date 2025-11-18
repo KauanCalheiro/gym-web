@@ -1,11 +1,11 @@
 import { useI18n } from '#imports'
-import { z } from 'zod'
+import { email, z } from 'zod'
 
 export const SignInSchema = () => {
   const { t } = useI18n()
 
   return z.object({
-    login: z.string().min(1, { message: t('validation.login.required') }).default(''),
+    email: z.email({ message: t('validation.email.invalid') }).min(1, { message: t('validation.email.required') }).default(''),
     password: z.string().min(1, { message: t('validation.password.required') }).default('')
   })
 }

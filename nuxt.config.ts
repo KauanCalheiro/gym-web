@@ -27,6 +27,12 @@ export default defineNuxtConfig({
 
     compatibilityDate: '2025-01-15',
 
+    runtimeConfig: {
+        public: {
+            gymApi: process.env.GYM_API,
+        },
+    },
+
     i18n: {
         defaultLocale: 'en',
         strategy: 'no_prefix',
@@ -40,7 +46,7 @@ export default defineNuxtConfig({
     },
 
     auth: {
-        baseURL: process.env.API_BASE_URL,
+        baseURL: process.env.GYM_API,
         globalAppMiddleware: {
             isEnabled: true,
             allow404WithoutAuth: true,

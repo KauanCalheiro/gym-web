@@ -14,8 +14,9 @@ const loading = ref(false);
 const onSignIn = async (event: FormSubmitEvent<SignInDTO>) => {
     try {
         loading.value = true;
-        await signIn(event.data, { redirectTo: '/' });
+        await signIn(event.data, { external: false, callbackUrl: '/' });
     } catch (error: any) {
+        console.log('Sign-in error:', error);
         const errorMessage = error?.data?.error;
         useToaster().error({
             description: errorMessage,
@@ -34,13 +35,13 @@ const onSignIn = async (event: FormSubmitEvent<SignInDTO>) => {
         class="flex flex-col gap-6"
     >
         <UFormField
-            :label="$t('sign-in.label.login')"
-            name="login"
+            :label="$t('sign-in.label.email')"
+            name="email"
         >
             <UInput
-                id="login"
-                v-model="state.login"
-                :placeholder="$t('sign-in.placeholder.login')"
+                id="email"
+                v-model="state.email"
+                :placeholder="$t('sign-in.placeholder.email')"
                 variant="soft"
                 class="w-full"
             />
