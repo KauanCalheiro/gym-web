@@ -12,7 +12,7 @@ const {
 
 <template>
     <UButton
-        :to="`/workouts/${workout.id}`"
+        :to="`/workout/${workout.id}/exercises`"
         color="neutral"
         variant="soft"
     >

@@ -49,6 +49,9 @@
         }
     },
     "workout": {
-        "title": "Workout Plans"
+        "title": "Workout Plans",
+        "exercise": {
+            "title": "Exercises"
+        }
     }
 }

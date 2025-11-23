@@ -36,12 +36,9 @@ const onSignIn = async (event: FormSubmitEvent<SignUpDTO>) => {
         class="flex flex-col gap-6"
     >
 
-        <div class="flex gap-1 items-center">
-            <ButtonReturn />
-            <Text variant="title">
-                {{ $t('sign-up.title') }}
-            </Text>
-        </div>
+        <ButtonReturnTitle
+            :title="$t('sign-up.subtitle')"
+        />
 
         <UFormField
             :label="$t('sign-up.label.login')"

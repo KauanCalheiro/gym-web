@@ -7,12 +7,14 @@ const {
     to,
 } = defineProps<ButtonReturnProps>();
 
+const router = useRouter()
+
 const handleClick = () => {
     if (!to) {
-        return history.back();
+        return router.back();
     }
 
-    navigateTo(to);
+    router.push(to)
 };
 </script>
 
